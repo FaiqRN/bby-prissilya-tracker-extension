@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cycle Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- SETUP SCREEN -->
+    <div id="screen-setup" class="screen active">
+      <div class="setup-bg"></div>
+      <div class="setup-inner">
+        <div class="logo-mark">
+          <img src="icons/icon128.png" alt="Logo Cycle Tracker" class="logo-img" />
+        </div>
+        <h1 class="setup-title">BBY <em>Prissilya Tracker</em></h1>
+        <p class="setup-sub">Pahami ritme tubuhmu setiap hari.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="inputDate">Hari pertama menstruasi terakhir</label>
+          <input type="date" id="inputDate" class="form-input" />
+        </div>
+
+        <fieldset class="form-group">
+          <legend class="form-label">Panjang siklus rata-rata</legend>
+          <div class="cycle-selector">
+            <button class="cycle-btn" id="cycleMinus" type="button" aria-label="Kurangi panjang siklus">−</button>
+            <div class="cycle-display">
+              <span id="cycleNum">28</span>
+              <span class="cycle-unit">hari</span>
+            </div>
+            <button class="cycle-btn" id="cyclePlus" type="button" aria-label="Tambah panjang siklus">+</button>
+          </div>
+        </fieldset>
+
+        <button class="btn-primary" id="btnStart">Mulai Lacak →</button>
+      </div>
+    </div>
+
+    <!-- MAIN SCREEN -->
+    <div id="screen-main" class="screen">
+
+      <!-- Header -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <img src="icons/icon48.png" alt="Logo Cycle Tracker" class="topbar-logo" />
+          <span class="topbar-title">BBY Prissilya Tracker</span>
+        </div>
+        <button class="icon-btn" id="btnSettings" type="button" title="Pengaturan" aria-label="Pengaturan">
+          <i class="fa-regular fa-gear" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Current phase hero -->
+      <div class="phase-hero" id="phaseHero">
+        <div class="phase-hero-left">
+          <div class="phase-dot" id="heroDoc"></div>
+          <div>
+            <div class="phase-hero-name" id="heroName">—</div>
+            <div class="phase-hero-day" id="heroDay">—</div>
+          </div>
+        </div>
+        <div class="phase-hero-right">
+          <div class="cycle-day-label">Hari siklus</div>
+          <div class="cycle-day-num" id="heroCycleDay">—</div>
+        </div>
+      </div>
+
+      <!-- Phase bar -->
+      <div class="phase-bar" id="phaseBar"></div>
+
+      <!-- 4 phase cards -->
+      <div class="phase-grid" id="phaseGrid"></div>
+
+      <!-- Upcoming -->
+      <div class="section-title">Jadwal Mendatang</div>
+      <div class="upcoming-list" id="upcomingList"></div>
+
+      <!-- Mini calendar -->
+      <div class="cal-wrap">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" id="calPrev">←</button>
+          <span class="cal-month" id="calMonth"></span>
+          <button class="cal-nav-btn" id="calNext">→</button>
+        </div>
+        <div class="cal-days-header">
+          <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend" id="calLegend"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+
+</body>
+</html>
